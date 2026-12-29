@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed Up</title>
+<meta name="description" content="Your homework tells you which method to use. The test doesn't. Mixed Up shows you the gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%226%22 width=%2220%22 height=%2224%22 rx=%223%22 fill=%22%23ffcf3d%22 stroke=%22%231f1d1a%22 stroke-width=%222%22/%3E%3Crect x=%228%22 y=%222%22 width=%2220%22 height=%2224%22 rx=%223%22 fill=%22%23fffdf7%22 stroke=%22%23d2342a%22 stroke-width=%222%22 transform=%22rotate(8 18 14)%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="brand-a">Mixed</span><span class="brand-b">Up</span></a>
+  <p class="hook">Your homework tells you which method to use. <em>The test doesn't.</em></p>
+</header>
+
+<main id="app">
+  <section id="start" class="screen">
+    <div class="intro">
+      <h1>Find out if you know <span class="hl">which method</span>, or just which chapter.</h1>
+      <p class="lede">Pick tonight's homework section. You will name the method for a few problems from it, in order, like homework. Then you will do it again with look-alike problems from earlier sections mixed in and their labels torn off, like a test.</p>
+      <div class="stacks" aria-hidden="true">
+        <div class="stack stack-order"><span></span><span></span><span></span><span></span><span></span><b>In order</b></div>
+        <div class="stack stack-mixed"><span></span><span></span><span></span><span></span><span></span><b>Mixed</b></div>
+      </div>
+    </div>
+
+    <div class="panel pick">
+      <h2>1. Tonight's section</h2>
+      <label for="sectionSelect" class="sr">Section</label>
+      <select id="sectionSelect"></select>
+      <button id="startBtn" class="btn primary">Start with this section</button>
+      <button id="sampleBtn" class="btn ghost">Try a sample: Quadratic Equations</button>
+
+      <div class="or"><span>or</span></div>
+
+      <h2>2. Paste a homework problem</h2>
+      <label for="pasteBox" class="sr">Problem text</label>
+      <textarea id="pasteBox" rows="3" placeholder="Example: Solve x^2 - 5x + 6 = 0 by factoring"></textarea>
+      <button id="guessBtn" class="btn">Find its section</button>
+      <div id="guessOut" class="guess-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen" hidden>
+    <div class="round-head">
+      <div>
+        <p class="round-label" id="roundLabel">Round 1 of 2: In order</p>
+        <p class="round-sub" id="roundSub"></p>
+      </div>
+      <ol class="dots" id="dots" aria-label="Progress"></ol>
+    </div>
+
+    <article class="card" id="card">
+      <div class="card-tag" id="cardTag"></div>
+      <div class="problem" id="problem"></div>
+      <details class="instr" id="instrBox">
+        <summary>Show the book's instruction for this problem</summary>
+        <div id="instr"></div>
+      </details>
+      <h3 class="ask">Which method does this problem need?</h3>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="answer" id="answer" hidden></div>
+      <div class="card-actions">
+        <button class="btn ghost" id="revealBtn" hidden>Reveal the answer</button>
+        <button class="btn primary" id="nextBtn" hidden>Next problem</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <p class="result-kicker">Methods named correctly</p>
+    <div class="gap">
+      <div class="gap-col order">
+        <span class="gap-label">In order</span>
+        <span class="gap-num"><b id="scoreOrder">0</b> of <span id="nOrder">0</span></span>
+        <div class="bar"><i id="barOrder"></i></div>
+      </div>
+      <div class="gap-col mixed">
+        <span class="gap-label">Mixed</span>
+        <span class="gap-num"><b id="scoreMixed">0</b> of <span id="nMixed">0</span></span>
+        <div class="bar"><i id="barMixed"></i></div>
+      </div>
+    </div>
+    <p class="gap-line" id="gapLine"></p>
+    <h2 class="trail-title">Where the mixed problems really came from</h2>
+    <ol class="trail" id="trail"></ol>
+    <div class="result-actions">
+      <button class="btn primary" id="againBtn">New mix, same section</button>
+      <button class="btn ghost" id="homeBtn">Pick another section</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="modelNote"></p>
+  <p>Problems and answers come from <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">Algebra and Trigonometry 2e</a> by Jay Abramson and others, published by OpenStax at Rice University under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> license, taken from the <a href="https://github.com/openstax/osbooks-college-algebra-bundle">openstax/osbooks-college-algebra-bundle</a> source files. Problems with figures or tables were left out. Mixed Up is a free, non-commercial project and is not affiliated with OpenStax.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

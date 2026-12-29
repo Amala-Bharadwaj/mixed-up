@@ -1,0 +1,21 @@
+# Mixed Up
+
+Your homework tells you which method to use. The test doesn't.
+
+Live site: https://amala-bharadwaj.github.io/mixed-up/
+
+Homework is almost always a block of problems from one section, so a student never has to decide which method a problem needs, because the section heading already decided it. On a test the problems are mixed, and choosing the method is the hard part. Mixed Up lets a student check whether they can make that choice. They pick tonight's homework section, or paste a problem and let the site find its section. They name the method for six problems from that section in order, like homework. Then they do it again with six mixed problems, where real exercises from earlier sections that look like tonight's problems are mixed in and their source is hidden. The site ends on the two scores side by side, in order against mixed, and shows where each mixed problem really came from. After naming the method the student can reveal the book's own answer when the book prints one.
+
+All problems and answers are real exercises from Algebra and Trigonometry 2e by Jay Abramson and others, published by OpenStax at Rice University under a CC BY-NC-SA 4.0 license (https://openstax.org/details/books/algebra-and-trigonometry-2e). They were parsed from the CNXML source files in https://github.com/openstax/osbooks-college-algebra-bundle. Exercises that depend on a figure or a table were left out. Mixed Up is a free, non-commercial project and is not affiliated with OpenStax.
+
+How it works. `pipeline/parse_openstax.py` walks the book's collection file, reads every section's end-of-section exercises, and keeps the problem, the book's instruction line, the answer when the book prints one, and the section it belongs to. Math stays as MathML so the browser renders it directly. It also writes a plain linear version of each problem, such as `x ^ ( 2 ) - 5 x + 6 = 0`, for the model. The result is 4,823 exercises from 79 sections, 2,129 of them with printed answers.
+
+`pipeline/train.py` trains a TF-IDF and logistic regression classifier that predicts the section, which stands in for the method, from the problem text alone. The book's instruction line is left out of the features because it often names the method outright. Training takes about ten seconds on a laptop CPU. The same TF-IDF vectors drive the look-alike finder: for each exercise it keeps the most similar exercises by cosine similarity that belong to a different, earlier section. Everything is precomputed and shipped as JSON in `docs/data/`, so the site is static and needs no server. Pasted problems are classified in the browser with the exported model weights.
+
+Measured results, from `docs/data/metrics.json`. On a held-out split where whole exercise sets (all exercises sharing one section, subsection and instruction) are kept out of training, the classifier names the right section for 43.7 percent of 1,044 held-out exercises, and the right section is in its top three for 65.9 percent. Always guessing the most common section scores 1.0 percent on the same split. On a plain random split of exercises the top-1 accuracy is 72.1 percent, which is higher because neighbouring exercises in one set are near duplicates, so the grouped split is the honest number. With the instruction line added to the features the grouped top-1 accuracy rises to 61.7 percent, which shows how much the book's wording gives away.
+
+Limitations. Section is a proxy for method, and some sections share methods, so a student can be marked wrong for a reasonable choice. Text similarity finds problems that look alike on the page, not problems that are guaranteed to confuse a student. The site measures one student's gap on one short set and is not a validated assessment. Only one book is covered so far.
+
+To rebuild the data, clone the OpenStax repository and run `python pipeline/parse_openstax.py <path to osbooks-college-algebra-bundle> data_raw.json`, then `python pipeline/train.py data_raw.json docs/data` from the repository root. The site itself is plain HTML, CSS and JavaScript in `docs/`.
+
+The code in this repository is released under the MIT License. The exercise text and answers remain under the OpenStax CC BY-NC-SA 4.0 license.
