@@ -136,7 +136,7 @@ math { font-size: 1.08em; }
 .instr div { margin-top: 8px; padding: 10px 14px; border-left: 4px solid var(--lead); background: #fffaf0; }
 .ask { font: 700 15px var(--mono); text-transform: uppercase; letter-spacing: .07em; margin: 24px 0 10px; }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.opt {
+.opt { color: var(--ink);
   text-align: left; border: 2px solid var(--ink); background: #fff; border-radius: 6px; padding: 12px 14px;
   cursor: pointer; min-height: 54px; font-size: 17px; display: flex; gap: 10px; align-items: center;
 }
