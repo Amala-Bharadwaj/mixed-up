@@ -1,6 +1,7 @@
 data_raw.json
 gallery/raw/
-video/.rec/
 EXPLAIN.tmp.md
 QUESTIONS.md
 __pycache__/
+video/
+devpost.md
